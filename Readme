@@ -1,0 +1,118 @@
+# 🧩 Real-Time Contour Detection with OpenCV
+
+This project implements a **real-time contour and shape detection system** using OpenCV.
+It captures live video from the webcam, applies edge detection, extracts contours, and highlights detected objects with bounding boxes and shape details.
+
+The program also includes a **Parameter Control Panel** (Trackbars) to dynamically tune detection thresholds.
+
+---
+
+## 📌 Features
+
+* Real-time video processing (webcam)
+* Adjustable Canny thresholds and minimum area filter via trackbars
+* Detection of external contours
+* Shape approximation using `cv2.approxPolyDP`
+* Bounding box drawing with:
+
+  * Number of polygon points
+  * Calculated contour area
+* Visualization window that stacks:
+
+  * Original frame
+  * Canny edges
+  * Dilated edges
+  * Final contour detection output
+
+---
+
+## 🛠️ Technologies Used
+
+* Python 3.x
+* OpenCV (`cv2`)
+* NumPy
+
+---
+
+## 📷 Demo (How It Works)
+
+The algorithm:
+
+1. Captures a frame from the webcam
+2. Applies Gaussian Blur
+3. Converts to grayscale
+4. Runs Canny edge detection
+5. Dilates edges for stronger contours
+6. Finds external contours
+7. Filters by area (trackbar adjustable)
+8. Approximates the contour shape
+9. Draws bounding boxes and overlays information
+
+This creates a powerful real-time shape / object boundary detector.
+
+---
+
+## 🧪 Usage
+
+### 1. Install dependencies
+
+```bash
+pip install opencv-python numpy
+```
+
+### 2. Run the script
+
+```bash
+python main.py
+```
+
+### 3. Controls
+
+In the **Parameters** window:
+
+| Trackbar   | Description                                   |
+| ---------- | --------------------------------------------- |
+| Threshold1 | Lower Canny threshold                         |
+| Threshold2 | Upper Canny threshold                         |
+| Area       | Minimum contour area to detect (noise filter) |
+
+Press **Q** to quit.
+
+---
+
+## 📁 Project Structure
+
+```
+📦 contour-detection
+ ┣ 📜 main.py
+ ┗ 📜 README.md
+```
+
+---
+
+## 🔍 What Can It Detect?
+
+This script detects **any object with a clear edge/shape**, such as:
+
+* Hands
+* Paper shapes
+* Phones
+* Bottles
+* Boxes
+* Logos
+* Any object with a visible contour
+
+It **does not identify the object type** (no AI).
+It only extracts the **shape and boundary**.
+
+---
+
+## 🧭 How Shape Detection Works
+
+The key logic is:
+
+* `cv2.findContours` → find all external contours
+* `cv2.approxPolyDP` → approximate polygon
+* `len(approx)` → number of points (triangle, rectangle, etc.)
+
+This allows simple geometric detection.
